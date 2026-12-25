@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivar — Handcrafted Wood Furniture · Tirana</title>
+  <meta
+    name="description"
+    content="Vivar is an independent woodworking studio in Tirana, Albania crafting solid wood furniture by hand from local walnut, oak, ash, and olivewood."
+  />
+  <meta name="theme-color" content="#2f3a2b" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Vivar Home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" stroke="currentColor" stroke-width="1.2" />
+          <path d="M7.5 8.5L14 19.5L20.5 8.5" stroke="currentColor" stroke-width="1.35" />
+        </svg>
+        <span class="brand-wordmark">
+          <strong>VIVAR</strong>
+          <span>Tiranë</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="is-active" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="collection.html" data-i18n="nav.collection">Collection</a>
+        <a href="#workshop" data-i18n="nav.workshop">Workshop</a>
+        <a href="#materials" data-i18n="nav.materials">Materials</a>
+        <a href="#showroom" data-i18n="nav.showroom">Showroom</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="sq" aria-pressed="false">SQ</button>
+        </div>
+        <a href="#showroom" class="btn btn-sm btn-outline" data-i18n="nav.contact">Contact</a>
+        <button
+          type="button"
+          class="menu-btn"
+          id="menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html" class="is-active" aria-current="page" data-i18n="nav.home">Home</a>
+      <a href="collection.html" data-i18n="nav.collection">Collection</a>
+      <a href="#workshop" data-i18n="nav.workshop">Workshop</a>
+      <a href="#materials" data-i18n="nav.materials">Materials</a>
+      <a href="#showroom" data-i18n="nav.showroom">Showroom</a>
+      <div class="mobile-lang">
+        <button type="button" class="lang-btn is-active" data-lang="en">English</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="lang-btn" data-lang="sq">Shqip</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Split Architectural Hero -->
+    <section class="hero">
+      <div class="hero-panel">
+        <div class="hero-panel-inner">
+          <p class="hero-kicker" data-i18n="hero.kicker">Woodworking Studio · Tirana</p>
+          <h1 data-i18n="hero.title">Handcrafted solid wood furniture.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Tables, seating, and storage built to order by hand from regional walnut, oak, ash,
+            and olivewood.
+          </p>
+          <div class="hero-actions">
+            <a href="collection.html" class="btn btn-light" data-i18n="hero.ctaPrimary">Explore Collection</a>
+            <a href="#showroom" class="hero-link" data-i18n="hero.ctaSecondary">Visit Showroom</a>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <span>Rruga Mustafa Matohiti 14, Blloku</span>
+          <span data-i18n="hero.hours">Mon–Sat</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="assets/hero-dining.jpg"
+          alt="Handcrafted walnut dining table and chairs in a sunlit room in Tirana"
+        />
+      </div>
+    </section>
+
+    <!-- Selected Preview pointing to Collection page -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="featured.title">Selected Pieces</h2>
+            <p class="section-sub" data-i18n="featured.sub">
+              A preview from our workshop. Browse the full showcase for dimensions, finishes, and pricing.
+            </p>
+          </div>
+          <a href="collection.html" class="text-link" data-i18n="featured.cta">View full collection →</a>
+        </div>
+
+        <div class="featured-grid" id="featured-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Workshop -->
+    <section class="section section-sage" id="workshop">
+      <div class="container workshop-grid">
+        <div class="workshop-media">
+          <img
+            src="assets/craft-hands.jpg"
+            alt="Carpenter finishing a solid walnut slab with a wooden hand plane"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="workshop-content">
+          <h2 data-i18n="workshop.title">Made by hand in Tirana</h2>
+          <p class="lead-text" data-i18n="workshop.lead">
+            Every board is selected, joined, and finished by a small team of woodworkers using
+            traditional tools and methods.
+          </p>
+          <p data-i18n="workshop.p1">
+            We source air-dried solid hardwoods from small sawmills across Albania. Instead of
+            veneers or engineered panels, we work with full-length boards joined with mortise,
+            tenon, and dovetail joints designed to stay tight for decades.
+          </p>
+          <p data-i18n="workshop.p2">
+            Surfaces are finished by hand with natural linseed oil and beeswax so the wood keeps
+            its natural feel and can be refreshed easily over time.
+          </p>
+
+          <div class="workshop-facts">
+            <div>
+              <strong data-i18n="workshop.f1Title">Solid Wood</strong>
+              <span data-i18n="workshop.f1Sub">No veneer or MDF core</span>
+            </div>
+            <div>
+              <strong data-i18n="workshop.f2Title">Hand Joinery</strong>
+              <span data-i18n="workshop.f2Sub">Fitted without steel brackets</span>
+            </div>
+            <div>
+              <strong data-i18n="workshop.f3Title">Oil Finish</strong>
+              <span data-i18n="workshop.f3Sub">Natural &amp; repairable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials -->
+    <section class="section" id="materials">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="materials.title">Timber Selection</h2>
+            <p class="section-sub" data-i18n="materials.sub">
+              Four regional hardwoods stocked in our drying racks and available as oiled sample blocks in the showroom.
+            </p>
+          </div>
+        </div>
+
+        <div class="materials-grid" id="materials-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Showroom -->
+    <section class="section section-sage" id="showroom">
+      <div class="container showroom-grid">
+        <div class="showroom-left">
+          <h2 data-i18n="showroom.title">Showroom &amp; Contact</h2>
+          <p class="showroom-lead" data-i18n="showroom.lead">
+            Visit us in Blloku to view finished pieces, compare timber samples in natural light,
+            and discuss dimensions directly with our team.
+          </p>
+
+          <dl class="showroom-list">
+            <div>
+              <dt data-i18n="showroom.addrLabel">Address</dt>
+              <dd>Rruga Mustafa Matohiti 14<br />Blloku, Tiranë 1001, Albania</dd>
+            </div>
+            <div>
+              <dt data-i18n="showroom.hoursLabel">Hours</dt>
+              <dd data-i18n="showroom.hours">Mon–Fri, 09:30–18:30<br />Saturday, 10:00–15:00<br />Sunday, by appointment</dd>
+            </div>
+            <div>
+              <dt data-i18n="showroom.phoneLabel">Phone</dt>
+              <dd><a href="tel:+355690000000" class="plain-link">+355 69 000 0000</a></dd>
+            </div>
+            <div>
+              <dt data-i18n="showroom.emailLabel">Email</dt>
+              <dd><a href="mailto:studio@vivartirana.al" class="plain-link">studio@vivartirana.al</a></dd>
+            </div>
+          </dl>
+
+          <div class="showroom-actions">
+            <a
+              href="mailto:studio@vivartirana.al?subject=Showroom%20Appointment"
+              class="btn btn-olive"
+              data-i18n="showroom.cta"
+            >
+              Schedule a Visit
+            </a>
+            <a
+              href="https://maps.google.com/?q=41.3189,19.8195"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-i18n="showroom.maps"
+            >
+              Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="ordering-card">
+          <h3 data-i18n="order.title">Ordering &amp; Delivery</h3>
+          <dl class="ordering-list">
+            <div>
+              <dt data-i18n="order.leadLabel">Lead Time</dt>
+              <dd data-i18n="order.leadVal">Most pieces are completed within 5 to 8 weeks depending on workshop schedule and timber availability.</dd>
+            </div>
+            <div>
+              <dt data-i18n="order.customLabel">Custom Sizing</dt>
+              <dd data-i18n="order.customVal">Tables, sideboards, and shelving can be adjusted in length, depth, and wood species prior to cutting.</dd>
+            </div>
+            <div>
+              <dt data-i18n="order.deliveryLabel">Delivery</dt>
+              <dd data-i18n="order.deliveryVal">Local delivery and assembly across Tirana and Albania. Crated shipping available on request.</dd>
+            </div>
+            <div>
+              <dt data-i18n="order.tradeLabel">Architects &amp; Hospitality</dt>
+              <dd data-i18n="order.tradeVal">We partner with interior architects on residential and boutique commercial projects.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand brand-light">
+            <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" stroke="currentColor" stroke-width="1.2" />
+              <path d="M7.5 8.5L14 19.5L20.5 8.5" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+            <span class="brand-wordmark">
+              <strong>VIVAR</strong>
+              <span>Tiranë</span>
+            </span>
+          </a>
+          <p data-i18n="footer.blurb">
+            Handcrafted solid wood furniture studio in Tirana, Albania.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.nav">Studio</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="collection.html" data-i18n="nav.collection">Collection</a></li>
+            <li><a href="#workshop" data-i18n="nav.workshop">Workshop</a></li>
+            <li><a href="#materials" data-i18n="nav.materials">Materials</a></li>
+            <li><a href="#showroom" data-i18n="nav.showroom">Showroom</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.showroom">Showroom</h4>
+          <p>Rruga Mustafa Matohiti 14<br />Blloku, Tiranë 1001</p>
+          <p class="footer-dim" data-i18n="footer.hours">Mon–Fri 09:30–18:30<br />Sat 10:00–15:00</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul>
+            <li><a href="mailto:studio@vivartirana.al">studio@vivartirana.al</a></li>
+            <li><a href="tel:+355690000000">+355 69 000 0000</a></li>
+          </ul>
+          <div class="lang-switch footer-lang" role="group" aria-label="Language switcher footer">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang="sq">SQ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Vivar Atelier · Tiranë</span>
+        <span data-i18n="footer.note">Sample contact details and pricing</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
