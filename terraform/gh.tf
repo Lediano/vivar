@@ -36,3 +36,41 @@ resource "aws_iam_role" "github_actions" {
     }]
   })
 }
+
+resource "aws_iam_role_policy" "github_actions_s3" {
+  name = "GitHubActionsTerraformS3Access"
+  role = aws_iam_role.github_actions.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Sid    = "TerraformStateBucketAccess"
+        Effect = "Allow"
+
+        Action = [
+          "s3:ListBucket"
+        ]
+
+        Resource = [
+          "arn:aws:s3:::vivarmobileri-com-static-site"
+        ]
+      },
+      {
+        Sid    = "TerraformStateObjectAccess"
+        Effect = "Allow"
+
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ]
+
+        Resource = [
+          "arn:aws:s3:::vivarmobileri-com-static-site/vivarmobileri/terraform.tfstate"
+        ]
+      }
+    ]
+  })
+}
