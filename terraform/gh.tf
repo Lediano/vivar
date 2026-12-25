@@ -30,7 +30,7 @@ resource "aws_iam_role" "github_actions" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:Lediano/vivar:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:Lediano@27241565/vivar@1511800710:ref:refs/heads/main"
         }
       }
     }]
