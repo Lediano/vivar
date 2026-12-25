@@ -7,6 +7,7 @@ variable "aws_region" {
 variable "domain_name" {
   description = "The root domain name hosted in Route 53 (e.g. vivartirana.al)"
   type        = string
+  default     = "vivarmobileri.com"
 }
 
 variable "include_www" {
