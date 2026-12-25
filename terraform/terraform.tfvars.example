@@ -1,4 +1,0 @@
-# Copy to terraform.tfvars and set your Route 53 domain name.
-aws_region  = "eu-central-1"
-domain_name = "vivarmobileri.com"
-include_www = true
