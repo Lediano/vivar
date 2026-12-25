@@ -42,8 +42,9 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE }}
-          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: arn:aws:iam::531475810498:role/GitHubActionsTerraformDeploy
+          aws-region: eu-central-1
+          role-session-name: GitHubActions
 
       - name: Terraform Init
         run: terraform init
