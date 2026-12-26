@@ -95,6 +95,7 @@ resource "aws_iam_role_policy" "github_actions_s3_infrastructure" {
           "s3:DeleteBucket",
           "s3:GetBucketRequestPayment",
           "s3:GetBucketLogging",
+          "s3:GetReplicationConfiguration",
           "s3:ListBucket",
           "s3:GetBucketPolicy",
           "s3:PutBucketPolicy",
@@ -165,7 +166,8 @@ resource "aws_iam_role_policy" "github_actions_iam_oidc" {
         Effect = "Allow"
 
         Action = [
-          "iam:GetRole"
+          "iam:GetRole",
+          "iam:ListRolePolicies"
         ]
 
         Resource = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GitHubActionsTerraformDeploy"
