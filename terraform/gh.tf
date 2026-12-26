@@ -94,6 +94,7 @@ resource "aws_iam_role_policy" "github_actions_s3_infrastructure" {
           "s3:CreateBucket",
           "s3:DeleteBucket",
           "s3:GetBucketRequestPayment",
+          "s3:GetBucketLogging",
           "s3:ListBucket",
           "s3:GetBucketPolicy",
           "s3:PutBucketPolicy",
@@ -142,7 +143,7 @@ resource "aws_iam_role_policy" "github_actions_s3_infrastructure" {
   })
 }
 
-# IAM OIDC Read Permissions
+# IAM Read Permissions
 resource "aws_iam_role_policy" "github_actions_iam_oidc" {
   name = "GitHubActionsOIDCReadAccess"
   role = aws_iam_role.github_actions.id
@@ -159,6 +160,15 @@ resource "aws_iam_role_policy" "github_actions_iam_oidc" {
         ]
 
         Resource = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"
+      },
+      {
+        Effect = "Allow"
+
+        Action = [
+          "iam:GetRole"
+        ]
+
+        Resource = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GitHubActionsTerraformDeploy"
       }
     ]
   })
