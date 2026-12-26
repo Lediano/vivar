@@ -47,20 +47,6 @@ resource "aws_iam_role_policy" "github_actions_s3" {
 
     Statement = [
       {
-        Sid    = "TerraformStateBucketAccess"
-        Effect = "Allow"
-
-        Action = [
-          "sts:AssumeRoleWithWebIdentity",
-          "iam:GetOpenIDConnectProvider"
-        ]
-
-
-        Resource = [
-          "arn:aws:s3:::vivarmobileri-com-static-site"
-        ]
-      },
-      {
         Sid    = "TerraformStateObjectAccess"
         Effect = "Allow"
 
@@ -107,7 +93,7 @@ resource "aws_iam_role_policy" "github_actions_s3_infrastructure" {
         Action = [
           "s3:CreateBucket",
           "s3:DeleteBucket",
-          "s3:GetBucketLocation",
+          "s3:GetBucketRequestPayment",
           "s3:ListBucket",
           "s3:GetBucketPolicy",
           "s3:PutBucketPolicy",
@@ -151,6 +137,28 @@ resource "aws_iam_role_policy" "github_actions_s3_infrastructure" {
         Resource = [
           "arn:aws:s3:::vivarmobileri-com-static-site/*"
         ]
+      }
+    ]
+  })
+}
+
+# IAM OIDC Read Permissions
+resource "aws_iam_role_policy" "github_actions_iam_oidc" {
+  name = "GitHubActionsOIDCReadAccess"
+  role = aws_iam_role.github_actions.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+
+        Action = [
+          "iam:GetOpenIDConnectProvider"
+        ]
+
+        Resource = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"
       }
     ]
   })
