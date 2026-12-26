@@ -40,6 +40,16 @@ jobs:
           aws-region: eu-central-1
           role-session-name: GitHubActions
 
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
       - name: Invalidate CloudFront cache
         env:
           DISTRIBUTION_ID: ${{ steps.tf_output.outputs.cloudfront_distribution_id }}
@@ -53,15 +63,6 @@ jobs:
           aws cloudfront wait invalidation-completed \
             --distribution-id "$DISTRIBUTION_ID" \
             --id "$INVALIDATION_ID"
-
-      - name: Terraform Init
-        run: terraform init
-
-      - name: Terraform Validate
-        run: terraform validate
-
-      - name: Terraform Plan
-        run: terraform plan -out=tfplan
 
       - name: Terraform Apply
         run: terraform apply -auto-approve tfplan
