@@ -62,35 +62,18 @@
       </div>
     </section>
 
-    <!-- Slogani në tre hapa: e njëjta kuzhinë si vizatim dhe si mobilie -->
-    <section class="process" id="process">
-      <div class="wrap process-grid">
-        <ol class="steps">
-          <li><h2 data-i18n="process.idea">Ideja</h2><p data-i18n="process.ideaText">Na telefononi për të diskutuar projektin, materialet dhe përmasat.</p></li>
-          <li><h2 data-i18n="process.sketch">Skica</h2><p data-i18n="process.sketchText">Na dërgoni një skicë dhe ju përgatisim ofertën.</p></li>
-          <li><h2 data-i18n="process.piece">Mobilia</h2><p data-i18n="process.pieceText">Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë.</p></li>
-        </ol>
-        <figure>
-          <div class="compare" id="compare">
-            <img src="assets/endri-apartament/kuzhine-1.jpg" width="960" height="1280" alt="Kuzhina e punuar për Endri Apartament" loading="lazy" />
-            <img class="compare-sketch" src="assets/endri-apartament/kuzhine-skice.jpg" width="960" height="1280" alt="" loading="lazy" />
-            <input type="range" id="compare-range" min="0" max="100" value="52" data-i18n-label="process.slider" />
-          </div>
-          <figcaption data-i18n="process.caption">Endri Apartament: rrëshqit për të kaluar nga vizatimi te kuzhina.</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- Kategoritë e punimeve -->
     <section class="works" id="featured">
       <div class="wrap section-head">
         <div><h2 data-i18n="featured.title">Punimet tona</h2><p data-i18n="featured.sub">Zgjidh një kategori për të parë projektet, materialet dhe detajet.</p></div>
         <a href="collection.html" class="text-link" data-i18n="featured.cta">Shiko të gjitha punimet →</a>
       </div>
-      <div class="category-grid" id="category-grid"><!-- app.js --></div>
+      <div class="wrap category-grid" id="category-grid"><!-- app.js --></div>
     </section>
 
     <section class="workshop" id="workshop">
+      <div class="wrap workshop-grid">
+      <img src="assets/craft-hands.jpg" alt="Marangoz duke punuar një dërrasë arre me zdrukth dore" loading="lazy" />
       <div class="workshop-text">
         <h2 data-i18n="workshop.title">Punuar me dorë në Tiranë</h2>
         <p class="lead" data-i18n="workshop.lead">Çdo dërrasë zgjidhet, bashkohet dhe lëmohet nga një ekip i vogël marangozësh me vegla dhe metoda tradicionale.</p>
@@ -102,30 +85,34 @@
           <div><dt data-i18n="workshop.f3Title">Vaj Natyral</dt><dd data-i18n="workshop.f3Sub">I riparueshëm në kohë</dd></div>
         </dl>
       </div>
-      <img src="assets/craft-hands.jpg" alt="Marangoz duke punuar një dërrasë arre me zdrukth dore" loading="lazy" />
+      </div>
     </section>
 
     <section class="materials" id="materials">
       <div class="wrap section-head">
         <div><h2 data-i18n="materials.title">Përzgjedhja e Drurit</h2><p data-i18n="materials.sub">Zgjidhni drurin që i shkon ambientit dhe përdorimit.</p></div>
       </div>
-      <div class="materials-grid" id="materials-grid"><!-- app.js --></div>
+      <div class="wrap materials-grid" id="materials-grid"><!-- app.js --></div>
+    </section>
+
+    <section class="ordering">
+      <div class="wrap">
+        <h2 data-i18n="order.title">Porosia &amp; Dorëzimi</h2>
+        <dl>
+          <div><dt data-i18n="order.customLabel">Përmasa të Personalizuara</dt><dd data-i18n="order.customVal">Tavolinat, bufetë dhe raftet mund të përshtaten në gjatësi, thellësi dhe lloj druri përpara prerjes.</dd></div>
+          <div><dt data-i18n="order.deliveryLabel">Dorëzimi</dt><dd data-i18n="order.deliveryVal">Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë. Dërgesa të ambalazhuara me kërkesë.</dd></div>
+          <div><dt data-i18n="order.tradeLabel">Arkitektë &amp; Hoteleri</dt><dd data-i18n="order.tradeVal">Bashkëpunojmë me studio arkitekture për projekte rezidenciale dhe ambiente komerciale.</dd></div>
+        </dl>
+      </div>
     </section>
 
     <section class="showroom" id="showroom">
-      <div class="showroom-map">
-        <!--MAP--><iframe
-          class="map"
-          title="Vivar Mobileri në Google Maps"
-          src="https://www.google.com/maps?cid=5556589163989076256&amp;hl=sq&amp;z=16&amp;output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe><!--/MAP-->
-      </div>
-      <div class="showroom-text">
+      <div class="wrap showroom-grid">
+        <div>
         <h2 data-i18n="showroom.title">Ekspozita &amp; Kontakt</h2>
         <p data-i18n="showroom.lead">Na gjeni në Kombinat, te Pallatet Derveni. Na telefononi për të diskutuar projektin, materialet dhe përmasat.</p>
+        </div>
+        <div>
         <dl class="contact-list">
           <div><dt data-i18n="showroom.addrLabel">Adresa</dt><dd>Rr. Fabrika e Qelqit<br />Pallatet Derveni, Kombinat, Tiranë</dd></div>
           <div><dt data-i18n="showroom.hoursLabel">Orari</dt><dd data-i18n="showroom.hours">E Hënë–E Premte, 08:00–16:30<br />E Shtunë, 08:00–15:30<br />E Diel, mbyllur</dd></div>
@@ -137,17 +124,19 @@
           <a href="tel:+355693071560" class="btn btn-solid" data-i18n="showroom.cta">Telefono tani</a>
           <a href="https://www.google.com/maps?cid=5556589163989076256" target="_blank" rel="noopener noreferrer" class="btn btn-line" data-i18n="showroom.maps">Google Maps ↗</a>
         </div>
+        </div>
       </div>
-    </section>
 
-    <section class="ordering">
-      <div class="wrap">
-        <h2 data-i18n="order.title">Porosia &amp; Dorëzimi</h2>
-        <dl>
-          <div><dt data-i18n="order.customLabel">Përmasa të Personalizuara</dt><dd data-i18n="order.customVal">Tavolinat, bufetë dhe raftet mund të përshtaten në gjatësi, thellësi dhe lloj druri përpara prerjes.</dd></div>
-          <div><dt data-i18n="order.deliveryLabel">Dorëzimi</dt><dd data-i18n="order.deliveryVal">Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë. Dërgesa të ambalazhuara me kërkesë.</dd></div>
-          <div><dt data-i18n="order.tradeLabel">Arkitektë &amp; Hoteleri</dt><dd data-i18n="order.tradeVal">Bashkëpunojmë me studio arkitekture për projekte rezidenciale dhe ambiente komerciale.</dd></div>
-        </dl>
+      <!-- Harta: pamje e gjallë e Google Maps; klikimi e hap në tab tjetër -->
+      <div class="map">
+        <!--MAP--><iframe
+          title="Vivar Mobileri në Google Maps"
+          src="https://www.google.com/maps?cid=5556589163989076256&amp;hl=sq&amp;z=16&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          tabindex="-1"
+        ></iframe><!--/MAP-->
+        <a href="https://www.google.com/maps?cid=5556589163989076256" target="_blank" rel="noopener noreferrer" data-i18n-label="showroom.mapOpen"><span data-i18n="showroom.mapOpen">Hap në Google Maps ↗</span></a>
       </div>
     </section>
   </main>

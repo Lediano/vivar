@@ -256,13 +256,6 @@
       });
     });
 
-    const range = $("compare-range");
-    if (range) {
-      const wipe = () => $("compare").style.setProperty("--p", range.value / 100);
-      range.addEventListener("input", wipe);
-      wipe();
-    }
-
     if (CONTACT.email) {
       document.querySelectorAll(".email-link").forEach((a) => {
         a.href = `mailto:${CONTACT.email}`;
