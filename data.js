@@ -158,6 +158,16 @@ window.VIVAR_DATA = {
 
   UI: {
     en: {
+      "hero.slogan": "<span>From idea</span> <span>to sketch</span> <span>to furniture</span>",
+      "process.idea": "Idea",
+      "process.ideaText": "Call us to discuss your project, materials and dimensions.",
+      "process.sketch": "Sketch",
+      "process.sketchText": "Send a sketch or floor plan and we will prepare a quote.",
+      "process.piece": "Furniture",
+      "process.pieceText": "Local delivery and assembly across Tirana and Albania.",
+      "process.caption": "Endri Apartment: drag to go from drawing to kitchen.",
+      "process.slider": "Compare the drawing with the finished kitchen",
+      "view.photos": "View all photos",
       "filter.all": "All",
       "filter.kitchen": "Kitchens",
       "filter.bedroom": "Bedrooms",
@@ -247,6 +257,16 @@ window.VIVAR_DATA = {
       "footer.hours": "Mon–Fri 08:00–16:30<br />Sat 08:00–15:30"
     },
     sq: {
+      "hero.slogan": "<span>Ideja</span> <span>tek skica</span> <span>tek mobilia</span>",
+      "process.idea": "Ideja",
+      "process.ideaText": "Na telefononi për të diskutuar projektin, materialet dhe përmasat.",
+      "process.sketch": "Skica",
+      "process.sketchText": "Na dërgoni një skicë dhe ju përgatisim ofertën.",
+      "process.piece": "Mobilia",
+      "process.pieceText": "Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë.",
+      "process.caption": "Endri Apartament: rrëshqit për të kaluar nga vizatimi te kuzhina.",
+      "process.slider": "Krahaso vizatimin me kuzhinën e përfunduar",
+      "view.photos": "Shiko të gjitha fotot",
       "filter.all": "Të gjitha",
       "filter.kitchen": "Kuzhina",
       "filter.bedroom": "Dhoma gjumi",

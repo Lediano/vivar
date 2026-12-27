@@ -38,7 +38,7 @@
       return `
         <a href="collection.html#${SLUGS[cat]}" class="category-card">
           ${sampleTag(items[0])}
-          <img src="${items[0].images[0]}" alt="" loading="lazy" />
+          <span class="category-photo"><img src="${items[0].images[0]}" alt="" loading="lazy" /></span>
           <div class="category-label">
             <h3>${t(`filter.${cat}`)}</h3>
             <span>${countText(items.length)}</span>
@@ -46,6 +46,11 @@
         </a>`;
     }).join("");
   }
+
+  const listBlock = (item, key) => {
+    const list = item[key]?.[state.lang] || [];
+    return list.length ? `<h3>${t(`view.${key}`)}</h3><p>${list.join(", ")}</p>` : "";
+  };
 
   function renderCollection() {
     const grid = $("collection-grid");
@@ -55,16 +60,35 @@
     grid.innerHTML = items
       .map(
         (item) => `
-        <button type="button" class="work-card" data-id="${item.id}">
-          <span class="work-photo">
+        <article class="work">
+          <div class="work-info">
             ${sampleTag(item)}
-            <img src="${item.images[0]}" alt="" loading="lazy" />
-          </span>
-          <span class="work-title">${item.title[state.lang]}</span>
-          <span class="work-cat">${t(`filter.${item.category}`)}</span>
-        </button>`
+            <p>${t(`filter.${item.category}`)}</p>
+            <h2>${item.title[state.lang]}</h2>
+            ${listBlock(item, "furniture")}
+            ${listBlock(item, "materials")}
+            <button type="button" class="text-link" data-id="${item.id}" data-photo="0">${t("view.photos")} (${item.images.length})</button>
+          </div>
+          <div class="work-photos">
+            ${item.images
+              .slice(0, 3)
+              .map(
+                (src, i) => `
+            <button type="button" data-id="${item.id}" data-photo="${i}" aria-label="${t("view.zoom")} ${i + 1}: ${item.title[state.lang]}">
+              <img src="${src}" alt="" loading="lazy" />
+            </button>`
+              )
+              .join("")}
+          </div>
+        </article>`
       )
       .join("");
+    // Fotot e një rreshti kanë të njëjtën lartësi dhe nuk priten
+    grid.querySelectorAll(".work-photos img").forEach((img) => {
+      const fit = () => img.naturalWidth && img.parentElement.style.setProperty("--ar", img.naturalWidth / img.naturalHeight);
+      img.addEventListener("load", fit);
+      fit();
+    });
   }
 
   // Kategoritë pa punime fshihen vetë dhe shfaqen kur shtohet punimi i parë
@@ -90,12 +114,12 @@
     grid.innerHTML = WOODS.map(
       (wood) => `
       <article class="material-card">
-        <div class="material-head">
-          <span class="material-swatch" style="background:${wood.swatch}" aria-hidden="true"></span>
+        <span class="material-swatch" style="background:${wood.swatch}" aria-hidden="true"></span>
+        <div class="material-body">
           <h3>${wood.name[state.lang]}</h3>
+          <p>${wood.desc[state.lang]}</p>
+          <p class="material-use"><strong>${t("materials.useLabel")}</strong> ${wood.use[state.lang]}</p>
         </div>
-        <p>${wood.desc[state.lang]}</p>
-        <p class="material-use"><strong>${t("materials.useLabel")}</strong> ${wood.use[state.lang]}</p>
       </article>`
     ).join("");
   }
@@ -144,8 +168,8 @@
     $("viewer-zoom").setAttribute("aria-label", t(on ? "view.unzoom" : "view.zoom"));
   }
 
-  function openViewer(id) {
-    state.slide = slides().findIndex((s) => s.item.id === id);
+  function openViewer(id, photo = 0) {
+    state.slide = slides().findIndex((s) => s.item.id === id) + photo;
     fillViewer();
     setZoom(false);
     $("viewer").showModal();
@@ -157,8 +181,8 @@
     const viewer = $("viewer");
     if (!viewer) return;
     $("collection-grid").addEventListener("click", (e) => {
-      const card = e.target.closest(".work-card");
-      if (card) openViewer(card.dataset.id);
+      const btn = e.target.closest("[data-photo]");
+      if (btn) openViewer(btn.dataset.id, Number(btn.dataset.photo));
     });
     $("viewer-close").addEventListener("click", () => viewer.close());
     $("viewer-prev").addEventListener("click", () => moveSlide(-1));
@@ -192,12 +216,14 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const val = t(el.dataset.i18n);
-      if (val.includes("<br")) {
+      if (val.includes("<")) {
         el.innerHTML = val;
       } else {
         el.textContent = val;
       }
     });
+
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       const active = btn.dataset.lang === state.lang;
@@ -229,6 +255,13 @@
         applyLang();
       });
     });
+
+    const range = $("compare-range");
+    if (range) {
+      const wipe = () => $("compare").style.setProperty("--p", range.value / 100);
+      range.addEventListener("input", wipe);
+      wipe();
+    }
 
     if (CONTACT.email) {
       document.querySelectorAll(".email-link").forEach((a) => {

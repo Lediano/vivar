@@ -4,239 +4,116 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vivar Mobileri — Mobilje me porosi · Tiranë</title>
-  <meta
-    name="description"
-    content="Vivar Mobileri, Tiranë. Kuzhina, dhoma gjumi, dhoma ndenjeje dhe ambiente biznesi, të punuara me porosi. Themeluar në 1994."
-  />
-  <meta name="theme-color" content="#2f3a2b" />
+  <meta name="description" content="Vivar Mobileri, Tiranë. Kuzhina, dhoma gjumi, dhoma ndenjeje dhe ambiente biznesi, të punuara me porosi. Themeluar në 1994." />
+  <meta name="theme-color" content="#2c1a12" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo/ikona.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
-  <!-- Header -->
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Vivar Mobileri">
-        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="25" height="25" stroke="currentColor" stroke-width="1.2" />
-          <path d="M7.5 8.5L14 19.5L20.5 8.5" stroke="currentColor" stroke-width="1.35" />
-        </svg>
-        <span class="brand-wordmark">
-          <strong>VIVAR</strong>
-          <span>Tiranë</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
+    <div class="wrap header-inner">
+      <nav class="site-nav" aria-label="Menyja kryesore">
         <a href="index.html" class="is-active" aria-current="page" data-i18n="nav.home">Kreu</a>
         <a href="collection.html" data-i18n="nav.collection">Koleksioni</a>
         <a href="#workshop" data-i18n="nav.workshop">Punishtja</a>
         <a href="#materials" data-i18n="nav.materials">Druri</a>
         <a href="#showroom" data-i18n="nav.showroom">Ekspozita</a>
       </nav>
-
+      <a href="index.html" class="logo" aria-label="Vivar Mobileri"><img class="logo-dark" src="assets/logo/vivar-meshtekne.png" width="760" height="298" alt="" /><img class="logo-light" src="assets/logo/vivar-espreso.png" width="760" height="298" alt="" /></a>
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
+        <div class="lang-switch" role="group" aria-label="Gjuha / Language">
           <button type="button" class="lang-btn is-active" data-lang="sq" aria-pressed="true">ALB</button>
-          <span class="lang-sep" aria-hidden="true">/</span>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
         </div>
-        <a href="#showroom" class="btn btn-sm btn-outline" data-i18n="nav.contact">Kontakt</a>
-        <button
-          type="button"
-          class="menu-btn"
-          id="menu-btn"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Menu"
-        >
-          <span></span>
-          <span></span>
-        </button>
+        <a href="#showroom" class="btn btn-line" data-i18n="nav.contact">Kontakt</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><span></span><span></span></button>
       </div>
     </div>
-
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="index.html" class="is-active" aria-current="page" data-i18n="nav.home">Kreu</a>
       <a href="collection.html" data-i18n="nav.collection">Koleksioni</a>
       <a href="#workshop" data-i18n="nav.workshop">Punishtja</a>
       <a href="#materials" data-i18n="nav.materials">Druri</a>
       <a href="#showroom" data-i18n="nav.showroom">Ekspozita</a>
-      <div class="mobile-lang">
-        <button type="button" class="lang-btn is-active" data-lang="sq" aria-pressed="true">ALB</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
-      </div>
+      <div class="lang-switch" role="group" aria-label="Gjuha / Language">
+          <button type="button" class="lang-btn is-active" data-lang="sq" aria-pressed="true">ALB</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+        </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero: imazh në ekran të plotë, shkrimi mbi foto -->
+    <!-- Hyrja: foto landscape në ekran të plotë, slogani në gjithë gjerësinë -->
     <section class="hero">
-      <img
-        class="hero-img"
-        src="assets/hero-dining.jpg"
-        alt="Tavolinë ngrënieje dhe karrige prej arre në një dhomë me dritë"
-        fetchpriority="high"
-      />
-      <div class="container hero-content">
-        <div>
-          <p class="hero-kicker" data-i18n="hero.kicker">Punishte Druri · Tiranë</p>
-          <h1 data-i18n="hero.title">Mobilje të punuara me dorë.</h1>
-        </div>
-        <div class="hero-side">
-          <p class="hero-lead" data-i18n="hero.lead">Kuzhina, dhoma gjumi, dhoma ndenjeje dhe ambiente biznesi, të projektuara dhe të punuara me porosi.</p>
+      <img class="hero-img" src="assets/hero-dining.jpg" alt="Tavolinë ngrënieje dhe karrige prej arre në një dhomë me dritë" fetchpriority="high" />
+      <div class="wrap hero-content">
+        <h1 data-i18n="hero.slogan"><span>Ideja</span> <span>tek skica</span> <span>tek mobilia</span></h1>
+        <div class="hero-row">
+          <p><strong data-i18n="hero.title">Mobilje të punuara me dorë.</strong> <span data-i18n="hero.lead">Kuzhina, dhoma gjumi, dhoma ndenjeje dhe ambiente biznesi, të projektuara dhe të punuara me porosi.</span></p>
           <div class="hero-actions">
             <a href="collection.html" class="btn btn-light" data-i18n="hero.ctaPrimary">Shiko punimet</a>
-            <a href="#showroom" class="hero-link" data-i18n="hero.ctaSecondary">Na kontakto</a>
+            <a href="#showroom" class="btn btn-line" data-i18n="hero.ctaSecondary">Na kontakto</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Slogani në tre hapa: e njëjta kuzhinë si vizatim dhe si mobilie -->
+    <section class="process" id="process">
+      <div class="wrap process-grid">
+        <ol class="steps">
+          <li><h2 data-i18n="process.idea">Ideja</h2><p data-i18n="process.ideaText">Na telefononi për të diskutuar projektin, materialet dhe përmasat.</p></li>
+          <li><h2 data-i18n="process.sketch">Skica</h2><p data-i18n="process.sketchText">Na dërgoni një skicë dhe ju përgatisim ofertën.</p></li>
+          <li><h2 data-i18n="process.piece">Mobilia</h2><p data-i18n="process.pieceText">Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë.</p></li>
+        </ol>
+        <figure>
+          <div class="compare" id="compare">
+            <img src="assets/endri-apartament/kuzhine-1.jpg" width="960" height="1280" alt="Kuzhina e punuar për Endri Apartament" loading="lazy" />
+            <img class="compare-sketch" src="assets/endri-apartament/kuzhine-skice.jpg" width="960" height="1280" alt="" loading="lazy" />
+            <input type="range" id="compare-range" min="0" max="100" value="52" data-i18n-label="process.slider" />
+          </div>
+          <figcaption data-i18n="process.caption">Endri Apartament: rrëshqit për të kaluar nga vizatimi te kuzhina.</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- Kategoritë e punimeve -->
-    <section class="section" id="featured">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 data-i18n="featured.title">Punimet tona</h2>
-            <p class="section-sub" data-i18n="featured.sub">Zgjidh një kategori për të parë projektet, materialet dhe detajet.</p>
-          </div>
-          <a href="collection.html" class="text-link" data-i18n="featured.cta">Shiko të gjitha punimet →</a>
-        </div>
-
-        <div class="category-grid" id="category-grid">
-          <!-- Rendered by app.js -->
-        </div>
+    <section class="works" id="featured">
+      <div class="wrap section-head">
+        <div><h2 data-i18n="featured.title">Punimet tona</h2><p data-i18n="featured.sub">Zgjidh një kategori për të parë projektet, materialet dhe detajet.</p></div>
+        <a href="collection.html" class="text-link" data-i18n="featured.cta">Shiko të gjitha punimet →</a>
       </div>
+      <div class="category-grid" id="category-grid"><!-- app.js --></div>
     </section>
 
-    <!-- Workshop -->
-    <section class="section section-sage" id="workshop">
-      <div class="container workshop-grid">
-        <div class="workshop-media">
-          <img
-            src="assets/craft-hands.jpg"
-            alt="Marangoz duke punuar një dërrasë arre me zdrukth dore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="workshop-content">
-          <h2 data-i18n="workshop.title">Punuar me dorë në Tiranë</h2>
-          <p class="lead-text" data-i18n="workshop.lead">Çdo dërrasë zgjidhet, bashkohet dhe lëmohet nga një ekip i vogël marangozësh me vegla dhe metoda tradicionale.</p>
-          <p data-i18n="workshop.p1">Punojmë me MDF të lyer ose me rimeso, melaminë, dru dhe xham. Materialin e zgjedhim bashkë me ju, sipas ambientit dhe përdorimit.</p>
-          <p data-i18n="workshop.p2">Pjesët prej druri masiv lyhen me dorë me vaj lini natyral dhe dyll blete, që druri të ruajë prekjen natyrale dhe të rifreskohet lehtë.</p>
-
-          <div class="workshop-facts">
-            <div>
-              <strong data-i18n="workshop.f1Title">Materiale sipas projektit</strong>
-              <span data-i18n="workshop.f1Sub">MDF, melaminë, dru dhe xham</span>
-            </div>
-            <div>
-              <strong data-i18n="workshop.f2Title">Lidhje me Dorë</strong>
-              <span data-i18n="workshop.f2Sub">Pa mbajtëse çeliku</span>
-            </div>
-            <div>
-              <strong data-i18n="workshop.f3Title">Vaj Natyral</strong>
-              <span data-i18n="workshop.f3Sub">I riparueshëm në kohë</span>
-            </div>
-          </div>
-        </div>
+    <section class="workshop" id="workshop">
+      <div class="workshop-text">
+        <h2 data-i18n="workshop.title">Punuar me dorë në Tiranë</h2>
+        <p class="lead" data-i18n="workshop.lead">Çdo dërrasë zgjidhet, bashkohet dhe lëmohet nga një ekip i vogël marangozësh me vegla dhe metoda tradicionale.</p>
+        <p data-i18n="workshop.p1">Punojmë me MDF të lyer ose me rimeso, melaminë, dru dhe xham. Materialin e zgjedhim bashkë me ju, sipas ambientit dhe përdorimit.</p>
+        <p data-i18n="workshop.p2">Pjesët prej druri masiv lyhen me dorë me vaj lini natyral dhe dyll blete, që druri të ruajë prekjen natyrale dhe të rifreskohet lehtë.</p>
+        <dl class="facts">
+          <div><dt data-i18n="workshop.f1Title">Materiale sipas projektit</dt><dd data-i18n="workshop.f1Sub">MDF, melaminë, dru dhe xham</dd></div>
+          <div><dt data-i18n="workshop.f2Title">Lidhje me Dorë</dt><dd data-i18n="workshop.f2Sub">Pa mbajtëse çeliku</dd></div>
+          <div><dt data-i18n="workshop.f3Title">Vaj Natyral</dt><dd data-i18n="workshop.f3Sub">I riparueshëm në kohë</dd></div>
+        </dl>
       </div>
+      <img src="assets/craft-hands.jpg" alt="Marangoz duke punuar një dërrasë arre me zdrukth dore" loading="lazy" />
     </section>
 
-    <!-- Materials -->
-    <section class="section" id="materials">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 data-i18n="materials.title">Përzgjedhja e Drurit</h2>
-            <p class="section-sub" data-i18n="materials.sub">Zgjidhni drurin që i shkon ambientit dhe përdorimit.</p>
-          </div>
-        </div>
-
-        <div class="materials-grid" id="materials-grid">
-          <!-- Rendered by app.js -->
-        </div>
+    <section class="materials" id="materials">
+      <div class="wrap section-head">
+        <div><h2 data-i18n="materials.title">Përzgjedhja e Drurit</h2><p data-i18n="materials.sub">Zgjidhni drurin që i shkon ambientit dhe përdorimit.</p></div>
       </div>
+      <div class="materials-grid" id="materials-grid"><!-- app.js --></div>
     </section>
 
-    <!-- Showroom -->
-    <section class="section section-sage" id="showroom">
-      <div class="container showroom-grid">
-        <div class="showroom-left">
-          <h2 data-i18n="showroom.title">Ekspozita &amp; Kontakt</h2>
-          <p class="showroom-lead" data-i18n="showroom.lead">Na gjeni në Kombinat, te Pallatet Derveni. Na telefononi për të diskutuar projektin, materialet dhe përmasat.</p>
-
-          <dl class="showroom-list">
-            <div>
-              <dt data-i18n="showroom.addrLabel">Adresa</dt>
-              <dd>Rr. Fabrika e Qelqit<br />Pallatet Derveni, Kombinat, Tiranë</dd>
-            </div>
-            <div>
-              <dt data-i18n="showroom.hoursLabel">Orari</dt>
-              <dd data-i18n="showroom.hours">E Hënë–E Premte, 08:00–16:30<br />E Shtunë, 08:00–15:30<br />E Diel, mbyllur</dd>
-            </div>
-            <div>
-              <dt data-i18n="showroom.phoneLabel">Telefon</dt>
-              <dd>
-                <a href="tel:+355693071560" class="plain-link">+355 69 307 1560</a><br />
-                <a href="tel:+355695558606" class="plain-link">+355 69 555 8606</a>
-              </dd>
-            </div>
-            <div>
-              <dt data-i18n="showroom.follow">Instagram</dt>
-              <dd><a href="https://www.instagram.com/vivarmobileri/" target="_blank" rel="noopener noreferrer" class="plain-link">@vivarmobileri</a></dd>
-            </div>
-            <div class="email-row" hidden>
-              <dt data-i18n="showroom.emailLabel">Email</dt>
-              <dd><a class="email-link plain-link"></a></dd>
-            </div>
-          </dl>
-
-          <div class="showroom-actions">
-            <a
-              href="tel:+355693071560"
-              class="btn btn-olive"
-              data-i18n="showroom.cta"
-            >Telefono tani</a>
-            <a
-              href="https://www.google.com/maps?cid=5556589163989076256"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline"
-              data-i18n="showroom.maps"
-            >Google Maps ↗</a>
-          </div>
-        </div>
-
-        <aside class="ordering-card">
-          <h3 data-i18n="order.title">Porosia &amp; Dorëzimi</h3>
-          <dl class="ordering-list">
-            <div>
-              <dt data-i18n="order.customLabel">Përmasa të Personalizuara</dt>
-              <dd data-i18n="order.customVal">Tavolinat, bufetë dhe raftet mund të përshtaten në gjatësi, thellësi dhe lloj druri përpara prerjes.</dd>
-            </div>
-            <div>
-              <dt data-i18n="order.deliveryLabel">Dorëzimi</dt>
-              <dd data-i18n="order.deliveryVal">Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë. Dërgesa të ambalazhuara me kërkesë.</dd>
-            </div>
-            <div>
-              <dt data-i18n="order.tradeLabel">Arkitektë &amp; Hoteleri</dt>
-              <dd data-i18n="order.tradeVal">Bashkëpunojmë me studio arkitekture për projekte rezidenciale dhe ambiente komerciale.</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-
-      <div class="container">
+    <section class="showroom" id="showroom">
+      <div class="showroom-map">
         <!--MAP--><iframe
           class="map"
           title="Vivar Mobileri në Google Maps"
@@ -246,29 +123,44 @@
           allowfullscreen
         ></iframe><!--/MAP-->
       </div>
+      <div class="showroom-text">
+        <h2 data-i18n="showroom.title">Ekspozita &amp; Kontakt</h2>
+        <p data-i18n="showroom.lead">Na gjeni në Kombinat, te Pallatet Derveni. Na telefononi për të diskutuar projektin, materialet dhe përmasat.</p>
+        <dl class="contact-list">
+          <div><dt data-i18n="showroom.addrLabel">Adresa</dt><dd>Rr. Fabrika e Qelqit<br />Pallatet Derveni, Kombinat, Tiranë</dd></div>
+          <div><dt data-i18n="showroom.hoursLabel">Orari</dt><dd data-i18n="showroom.hours">E Hënë–E Premte, 08:00–16:30<br />E Shtunë, 08:00–15:30<br />E Diel, mbyllur</dd></div>
+          <div><dt data-i18n="showroom.phoneLabel">Telefon</dt><dd><a href="tel:+355693071560">+355 69 307 1560</a><br /><a href="tel:+355695558606">+355 69 555 8606</a></dd></div>
+          <div><dt data-i18n="showroom.follow">Instagram</dt><dd><a href="https://www.instagram.com/vivarmobileri/" target="_blank" rel="noopener noreferrer">@vivarmobileri</a></dd></div>
+          <div class="email-row" hidden><dt data-i18n="showroom.emailLabel">Email</dt><dd><a class="email-link"></a></dd></div>
+        </dl>
+        <div class="actions">
+          <a href="tel:+355693071560" class="btn btn-solid" data-i18n="showroom.cta">Telefono tani</a>
+          <a href="https://www.google.com/maps?cid=5556589163989076256" target="_blank" rel="noopener noreferrer" class="btn btn-line" data-i18n="showroom.maps">Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ordering">
+      <div class="wrap">
+        <h2 data-i18n="order.title">Porosia &amp; Dorëzimi</h2>
+        <dl>
+          <div><dt data-i18n="order.customLabel">Përmasa të Personalizuara</dt><dd data-i18n="order.customVal">Tavolinat, bufetë dhe raftet mund të përshtaten në gjatësi, thellësi dhe lloj druri përpara prerjes.</dd></div>
+          <div><dt data-i18n="order.deliveryLabel">Dorëzimi</dt><dd data-i18n="order.deliveryVal">Dorëzim dhe montim në Tiranë dhe në të gjithë Shqipërinë. Dërgesa të ambalazhuara me kërkesë.</dd></div>
+          <div><dt data-i18n="order.tradeLabel">Arkitektë &amp; Hoteleri</dt><dd data-i18n="order.tradeVal">Bashkëpunojmë me studio arkitekture për projekte rezidenciale dhe ambiente komerciale.</dd></div>
+        </dl>
+      </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand brand-light">
-            <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="1.5" y="1.5" width="25" height="25" stroke="currentColor" stroke-width="1.2" />
-              <path d="M7.5 8.5L14 19.5L20.5 8.5" stroke="currentColor" stroke-width="1.35" />
-            </svg>
-            <span class="brand-wordmark">
-              <strong>VIVAR</strong>
-              <span>Tiranë</span>
-            </span>
-          </a>
+        <div>
+          <a href="index.html" class="logo" aria-label="Vivar Mobileri"><img class="logo-dark" src="assets/logo/vivar-meshtekne.png" width="760" height="298" alt="" /><img class="logo-light" src="assets/logo/vivar-espreso.png" width="760" height="298" alt="" /></a>
           <p data-i18n="footer.blurb">Mobilje me porosi për shtëpi dhe biznese, të punuara në Tiranë.</p>
         </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="footer.nav">Studio</h4>
+        <div>
+          <h2 data-i18n="footer.nav">Studio</h2>
           <ul>
             <li><a href="index.html" data-i18n="nav.home">Kreu</a></li>
             <li><a href="collection.html" data-i18n="nav.collection">Koleksioni</a></li>
@@ -277,29 +169,25 @@
             <li><a href="#showroom" data-i18n="nav.showroom">Ekspozita</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="footer.showroom">Ekspozita</h4>
+        <div>
+          <h2 data-i18n="footer.showroom">Ekspozita</h2>
           <p>Rr. Fabrika e Qelqit<br />Pallatet Derveni, Kombinat, Tiranë</p>
-          <p class="footer-dim" data-i18n="footer.hours">Hën–Pre 08:00–16:30<br />Sht 08:00–15:30</p>
+          <p data-i18n="footer.hours">Hën–Pre 08:00–16:30<br />Sht 08:00–15:30</p>
         </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="footer.contact">Kontakt</h4>
+        <div>
+          <h2 data-i18n="footer.contact">Kontakt</h2>
           <ul>
             <li><a href="tel:+355693071560">+355 69 307 1560</a></li>
             <li><a href="tel:+355695558606">+355 69 555 8606</a></li>
             <li class="email-row" hidden><a class="email-link"></a></li>
             <li><a href="https://www.instagram.com/vivarmobileri/" target="_blank" rel="noopener noreferrer">@vivarmobileri</a></li>
           </ul>
-          <div class="lang-switch footer-lang" role="group" aria-label="Language switcher footer">
-            <button type="button" class="lang-btn is-active" data-lang="sq" aria-pressed="true">ALB</button>
-            <span class="lang-sep" aria-hidden="true">/</span>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
-          </div>
+          <div class="lang-switch" role="group" aria-label="Gjuha / Language">
+          <button type="button" class="lang-btn is-active" data-lang="sq" aria-pressed="true">ALB</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+        </div>
         </div>
       </div>
-
       <div class="footer-bottom">
         <span>© 2026 Vivar Mobileri · Tiranë</span>
         <span data-i18n="footer.note">Themeluar në 1994</span>
